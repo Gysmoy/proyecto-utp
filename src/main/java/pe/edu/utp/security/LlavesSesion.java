@@ -5,7 +5,7 @@ import java.security.PublicKey;
 
 /**
  * Llaves RSA del usuario logueado, guardadas en la sesion HTTP.
- * NO implementa Serializable a proposito: si Tomcat persiste las sesiones
+ * NO implementa Serializable a proposito: si el servidor persiste las sesiones
  * a disco (al reiniciar) omite este atributo y la llave privada nunca se
  * escribe en texto plano. En ese caso el usuario debe volver a loguearse.
  */

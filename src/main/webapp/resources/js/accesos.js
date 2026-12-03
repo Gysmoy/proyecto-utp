@@ -265,7 +265,6 @@ function abrirDialogo(titulo, acceso) {
     mostrarClave(false);
     $id('dlgAcceso_title').textContent = titulo;
     PF('dlgAcceso').show();
-    setTimeout(() => $id('frmAcceso:titulo').focus(), 50);
 }
 
 function nuevoAcceso() {
@@ -373,6 +372,9 @@ async function confirmarEliminar() {
 // ---------- Inicio ----------
 
 $(function () {
+    // PrimeFaces enfoca el primer campo 50 ms despues de abrir el dialogo y le quita el cursor
+    // a quien ya escribe en otro campo: aqui se enfoca de inmediato y una sola vez
+    PF('dlgAcceso').applyFocus = () => $id('frmAcceso:titulo').focus();
     // Busqueda mientras se escribe, con una pausa para no llamar en cada tecla
     $id('frmLista:q').addEventListener('input', () => {
         clearTimeout(estado.busqueda);
